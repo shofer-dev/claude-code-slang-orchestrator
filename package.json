@@ -8,7 +8,7 @@
     "typecheck": "cd server && pnpm typecheck",
     "test": "cd server && pnpm test",
     "check": "pnpm typecheck && pnpm test",
-    "_comment_prepare": "Install the husky pre-push hook ONLY when this folder is its own git repo (standalone publish). In the monorepo there is no .git here, so husky is skipped and the shared monorepo hooks are never touched.",
+    "_comment_prepare": "Install the husky pre-push hook when this folder is a git repository — a direct clone or a submodule (where .git is a gitfile). husky writes core.hooksPath into THIS repo's config only, so a parent monorepo's hooks are never touched. Skipped for a bare directory copy.",
     "prepare": "[ -e .git ] && husky || true"
   },
   "devDependencies": {

@@ -1,0 +1,4 @@
+# pnpm settings (pnpm >= 11 reads these here, not from package.json).
+# esbuild installs its platform binary in a postinstall; nothing else may run scripts.
+allowBuilds:
+  esbuild: true

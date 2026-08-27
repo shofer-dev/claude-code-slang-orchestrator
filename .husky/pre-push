@@ -1,6 +1,7 @@
 # Pre-push gate: type-check + full test suite must pass before any push.
-# A single failure blocks the push. (Active when slang-orchestrator is its own repo;
-# see package.json "prepare" — inert inside the monorepo.)
+# A single failure blocks the push. Activated by husky (package.json "prepare"),
+# which sets core.hooksPath in THIS repo's own git config — so it works the same
+# in a direct clone and as a submodule, where `.git` is a gitfile.
 cd "$(dirname "$0")/../server" || exit 1
 
 echo "[pre-push] type-checking…"
